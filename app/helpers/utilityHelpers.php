@@ -5003,6 +5003,7 @@ function caFileIsIncludable($ps_file) {
 		$config = HTMLPurifier_HTML5Config::createDefault();
 		$config->set('Attr.EnableID', true);
 		$config->set('URI.DisableExternalResources', !Configuration::load()->get('purify_allow_external_references'));
+		$config->set('HTML.SafeIframe', true);
 		$serializer_path = Configuration::load()->get('purify_serializer_path');
 		# Check if path exists, if not make dir and set owner:group to same as ca tmp dir
 		if(!file_exists($serializer_path)) { 
@@ -5012,7 +5013,7 @@ function caFileIsIncludable($ps_file) {
 			chgrp($serializer_path, $tempdir_info['gid']);
 			clearstatcache();
 		}
-		$config->set('Cache.SerializerPath', Configuration::load()->get('purify_serializer_path'));
+		$config->set('Cache.SerializerPath', $serializer_path);
 		return new HTMLPurifier($config); 
 	}
 	# ----------------------------------------

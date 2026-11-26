@@ -228,7 +228,6 @@ function caHTMLTextInput($name, $attributes=null, $options=null) {
 						Heading, Highlight, HorizontalLine, HtmlComment,
 						Image, ImageCaption, ImageInsertViaUrl, ImageResize, ImageStyle, ImageTextAlternative, ImageToolbar, Indent, IndentBlock, Italic,
 						Link, LinkImage, List, ListProperties,
-						MediaEmbed,
 						PasteFromOffice, Paragraph,
 						RemoveFormat,
 						SelectAll, ShowBlocks, SourceEditing, SpecialCharacters, SpecialCharactersEssentials, Strikethrough, Style, Subscript, Superscript,
@@ -236,23 +235,22 @@ function caHTMLTextInput($name, $attributes=null, $options=null) {
 						Underline, Undo,
 					} from 'ckeditor5';
 			 		import Bookmark from 'ckbookmark';	
-          import { ResizableHeight } from 'ckresizeable';
-          import { CAMediaList } from 'ckcamedialist';
-          import { CAItemLink } from 'ckcaitemlink';
+					import { ResizableHeight } from 'ckresizeable';
+					import { CAMediaList } from 'ckcamedialist';
+					import { CAItemLink } from 'ckcaitemlink';
 					ClassicEditor
 						.create( document.querySelector( '#{$name}' ), {
 							plugins: [ 
 								Alignment, Autoformat, AutoImage, AutoLink,
 								Bookmark, BlockQuote, Bold, 
-                CAMediaList, CAItemLink,
-                Clipboard, Code, CodeBlock,
+								CAMediaList, CAItemLink,
+								Clipboard, Code, CodeBlock,
 								Essentials, 
 								Font,
 								GeneralHtmlSupport,
 								Heading, Highlight, HorizontalLine, HtmlComment,
 								Image, ImageCaption, ImageInsertViaUrl, ImageResize, ImageStyle, ImageTextAlternative, ImageToolbar, Indent, IndentBlock, Italic, 
 								Link, LinkImage, List, ListProperties, 
-								MediaEmbed, 
 								PasteFromOffice, Paragraph, 
 								RemoveFormat, ResizableHeight,
 								SelectAll, ShowBlocks, SourceEditing, SpecialCharacters, SpecialCharactersEssentials, Strikethrough, Style, Subscript, Superscript, 
@@ -270,7 +268,13 @@ function caHTMLTextInput($name, $attributes=null, $options=null) {
 										attributes: ['id', 'class']
 									},
 									{ name: 'details' },
-									{ name: 'summary' }
+									{ name: 'summary' },
+									{
+										name: 'iframe',
+										attributes: true,
+										classes: true,
+										styles: true
+									}
 								]
 							},
 							heading: {
@@ -282,10 +286,10 @@ function caHTMLTextInput($name, $attributes=null, $options=null) {
 									{ model: 'heading4', view: 'h4', title: 'Heading 4', class: 'ck-heading_heading4' },
 									{ model: 'heading5', view: 'h5', title: 'Heading 5', class: 'ck-heading_heading5' },
 								]
-              },
-              table: {
-                contentToolbar: [ 'tablecolumn', 'tableRow', 'mergeTableCells', 'tableProperties', 'tableCellProperties' ]
-              },
+							},
+							table: {
+								contentToolbar: [ 'tablecolumn', 'tableRow', 'mergeTableCells', 'tableProperties', 'tableCellProperties' ]
+							},
 							image: {
 								toolbar: [
 									'imageTextAlternative',
@@ -299,11 +303,11 @@ function caHTMLTextInput($name, $attributes=null, $options=null) {
 								]
 							},
 							ResizableHeight: {
-                resize: true,
-                height: 'auto',
-                minHeight: '50px',
-                maxHeight: '1500px'
-              },		
+								resize: true,
+								height: 'auto',
+								minHeight: '50px',
+								maxHeight: '1500px'
+							},
 							toolbar: {
 								items: ".json_encode($toolbar).",
 								shouldNotGroupWhenFull: true
@@ -320,14 +324,6 @@ function caHTMLTextInput($name, $attributes=null, $options=null) {
 							},
 							CAItemLink: {
 								lookupUrls: ".json_encode(caGetLookupUrlsForTables())."
-							},
-							htmlSupport: {
-								allow: [{
-									name: 'iframe',
-									attributes: true,
-									classes: true,
-									styles: true
-								}]
 							}
 						} ).then(editor => {
 								// Add current instance to list of initialized editors

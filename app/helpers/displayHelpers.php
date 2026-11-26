@@ -6541,7 +6541,6 @@ function caGetCK5Toolbar(array $options=null) : ?array {
 		'textcolor' => ['code' => 'fontColor'],
 		'underline' => ['code' => 'underline'],
 		'undo' => ['code' => 'undo'],	
-		'video' => ['code' => 'mediaEmbed'],
 		'medialist' => ['code' => 'camedialist'],
 		'itemlink' => ['code' => 'caitemlink'],
 	];

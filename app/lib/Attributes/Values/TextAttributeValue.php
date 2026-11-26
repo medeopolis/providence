@@ -414,8 +414,8 @@ class TextAttributeValue extends AttributeValue implements IAttributeValue {
 			
 			$use_editor = $o_config->get('wysiwyg_editor');
 
-      $toolbar_config = $o_config->getAssoc('wysiwyg_editor_toolbar'); 
-      $toolbar = caGetCK5Toolbar(array('type' => $toolbar_config)); 
+			$toolbar_config = $o_config->getAssoc('wysiwyg_editor_toolbar'); 
+			$toolbar = caGetCK5Toolbar(array('type' => $toolbar_config)); 
 			//if(is_numeric($width) && ($width < 200)) { $width = 200; } 	// force absolute minimum width	
 			//if(is_numeric($height) && ($height < 50)) { $height = 50; } 	// force absolute minimum height	
 
@@ -440,7 +440,6 @@ class TextAttributeValue extends AttributeValue implements IAttributeValue {
 							Heading, Highlight, HorizontalLine, HtmlComment, 
 							Image, ImageCaption, ImageInsertViaUrl, ImageResize, ImageStyle, ImageTextAlternative, ImageToolbar, Indent, IndentBlock, Italic, 
 						 	Link, LinkImage, List, ListProperties, 
-							MediaEmbed, 
 						 	PasteFromOffice, Paragraph, 
 							RemoveFormat, 
 							SelectAll, ShowBlocks, SourceEditing, SpecialCharacters, SpecialCharactersEssentials, Strikethrough, Style, Subscript, Superscript, 
@@ -450,27 +449,26 @@ class TextAttributeValue extends AttributeValue implements IAttributeValue {
 						
 						import Bookmark from 'ckbookmark';	
 						import { ResizableHeight} from 'ckresizeable';
-				    import { CAMediaList } from 'ckcamedialist';          
-            import { CAItemLink } from 'ckcaitemlink';	
+						import { CAMediaList } from 'ckcamedialist';          
+						import { CAItemLink } from 'ckcaitemlink';	
 						ClassicEditor
 							.create( document.querySelector( '#{fieldNamePrefix}{$element_info['element_id']}_{n}' ), {
-                plugins: [ 
-                  Alignment, Autoformat, AutoImage, AutoLink,
-                  Bookmark, BlockQuote, Bold, 
-                  CAMediaList, CAItemLink,                  
-                  Clipboard, Code, CodeBlock, 
-                  Essentials, 
-                  Font, 
-                  GeneralHtmlSupport, 
-                  Heading, Highlight, HorizontalLine, HtmlComment, 
-                  Image, ImageCaption, ImageInsertViaUrl, ImageResize, ImageTextAlternative, ImageToolbar, Indent, IndentBlock, Italic, 
-                  Link, LinkImage, List, ListProperties, 
-                  MediaEmbed, 
-                  PasteFromOffice, Paragraph,
-                  RemoveFormat, ResizableHeight,
-                  SelectAll, ShowBlocks, SourceEditing, SpecialCharacters, SpecialCharactersEssentials, Strikethrough, Style, Subscript, Superscript, 
-                  Table, TableToolbar, TableColumnResize, TableCaption, TextTransformation, TodoList, 
-                  Underline, Undo,
+								plugins: [ 
+								Alignment, Autoformat, AutoImage, AutoLink,
+								Bookmark, BlockQuote, Bold, 
+								CAMediaList, CAItemLink,                  
+								Clipboard, Code, CodeBlock, 
+								Essentials, 
+								Font, 
+								GeneralHtmlSupport, 
+								Heading, Highlight, HorizontalLine, HtmlComment, 
+								Image, ImageCaption, ImageInsertViaUrl, ImageResize, ImageTextAlternative, ImageToolbar, Indent, IndentBlock, Italic, 
+								Link, LinkImage, List, ListProperties, 
+								PasteFromOffice, Paragraph,
+								RemoveFormat, ResizableHeight,
+								SelectAll, ShowBlocks, SourceEditing, SpecialCharacters, SpecialCharactersEssentials, Strikethrough, Style, Subscript, Superscript, 
+								Table, TableToolbar, TableColumnResize, TableCaption, TextTransformation, TodoList, 
+								Underline, Undo,
 								],
 								htmlSupport: {
 									allow: [
@@ -481,13 +479,13 @@ class TextAttributeValue extends AttributeValue implements IAttributeValue {
 										{
 											name: /(div|p|h[1-6])/,
 											attributes: ['id', 'class']
-                    },
-                    {
-                      name: 'iframe',
-                      attributes: true,
-                      classes: true,
-                      styles: true,
-                    },
+										},
+										{
+											name: 'iframe',
+											attributes: true,
+											classes: true,
+											styles: true,
+										},
 										{ name: 'details' },
 										{ name: 'summary' }
 									]
@@ -495,10 +493,10 @@ class TextAttributeValue extends AttributeValue implements IAttributeValue {
 								toolbar: {
 									items: ".json_encode($toolbar).",
 									shouldNotGroupWhenFull: true
-                },
-                table: {
-                  contentToolbar: [ 'tablecolumn', 'tableRow', 'mergeTableCells', 'tableProperties', 'tableCellProperties' ]
-                },
+								},
+								table: {
+									contentToolbar: [ 'tablecolumn', 'tableRow', 'mergeTableCells', 'tableProperties', 'tableCellProperties' ]
+								},
 								ResizableHeight: {
 									resize: true,
 									height: 'auto',
@@ -512,28 +510,28 @@ class TextAttributeValue extends AttributeValue implements IAttributeValue {
 								CAItemLink: {
 									lookupUrls: ".json_encode(caGetLookupUrlsForTables())."
 								},
-                heading: {
-                  options: [
-                    { model: 'paragraph', title: 'Paragraph', class: 'ck-heading_paragraph' },
-                    { model: 'heading1', view: 'h1', title: 'Heading 1', class: 'ck-heading_heading1'},
-                    { model: 'heading2', view: 'h2', title: 'Heading 2', class: 'ck-heading_heading2'}, 
-                    { model: 'heading3', view: 'h3', title: 'Heading 3', class: 'ck-heading_heading3'},
-                    { model: 'heading4', view: 'h4', title: 'Heading 4', class: 'ck-heading_heading4'},
-                    { model: 'heading5', view: 'h5', title: 'Heading 5', class: 'ck-heading_heading5'},
-                  ]
-                },
-                image: {
-                  toolbar: [
-                    'imageTextAlternative',
-                    'toggleImageCaption',
-                    '|',
-                    'imageStyle:inline',
-                    'imageStyle:wrapText',
-                    'imageStyle:breakText',
-                    '|',
-                    'resizeImage'
-                  ]
-                },
+								heading: {
+									options: [
+										{ model: 'paragraph', title: 'Paragraph', class: 'ck-heading_paragraph' },
+										{ model: 'heading1', view: 'h1', title: 'Heading 1', class: 'ck-heading_heading1'},
+										{ model: 'heading2', view: 'h2', title: 'Heading 2', class: 'ck-heading_heading2'}, 
+										{ model: 'heading3', view: 'h3', title: 'Heading 3', class: 'ck-heading_heading3'},
+										{ model: 'heading4', view: 'h4', title: 'Heading 4', class: 'ck-heading_heading4'},
+										{ model: 'heading5', view: 'h5', title: 'Heading 5', class: 'ck-heading_heading5'},
+									]
+								},
+								image: {
+									toolbar: [
+										'imageTextAlternative',
+										'toggleImageCaption',
+										'|',
+										'imageStyle:inline',
+										'imageStyle:wrapText',
+										'imageStyle:breakText',
+										'|',
+										'resizeImage'
+									]
+								},
 							}).then(editor => {
 								// Add current instance to list of initialized editors
 								if(!caUI) { caUI = {}; }
