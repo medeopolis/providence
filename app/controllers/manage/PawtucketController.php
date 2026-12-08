@@ -85,7 +85,7 @@ class PawtucketController extends ActionController {
 			
 				$element = caHTMLTextInput($name, 
 						['value' => $o_appvars->getVar("pawtucket_global_{$name}"), "width" => $width, "height" => $height, 'class' => 'form-control', 'id' => "pawtucket_global_{$name}"],
-						['usewysiwygeditor' => $wysiwyg]
+						['usewysiwygeditor' => $wysiwyg, 'cktoolbar' => 'wysiwyg_content_editor_toolbar']
 					);
 				
 				if ($wysiwyg) {
@@ -124,7 +124,11 @@ class PawtucketController extends ActionController {
 		// Save globals
 		if(is_array($va_template_values = $this->request->config->getAssoc('global_template_values'))) {
 			foreach($va_template_values as $vs_name => $va_info) {
-				$o_appvars->setVar("pawtucket_global_{$vs_name}", $v=$this->request->getParameter($vs_name, pString));
+				$v = $this->request->getParameter($vs_name, pString);
+				if($this->request->config->get('process_reference_tag_on_save_global_values')){
+					$v = caProcessReferenceTags($this->request, $v);
+				}
+				$o_appvars->setVar("pawtucket_global_{$vs_name}", $v);
 			}
 		}
 		$o_appvars->save();

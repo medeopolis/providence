@@ -6177,7 +6177,9 @@ if (!$batch) {
 							if (!is_array($va_content = $this->get('content'))) { $va_content = []; }
 							foreach($va_field_list as $vs_field => $va_element_info) {
 								$vs_value = $po_request->getParameter("{$vs_placement_code}{$vs_form_prefix}_{$va_element_info['code']}", pString);
-				
+								if($this->getAppConfig()->get("process_reference_tag_on_save_site_page_content")){
+									$vs_value = caProcessReferenceTags($po_request,$vs_value);
+								}
 								$va_content[$va_element_info['code']] = $vs_value;
 							}
 				
