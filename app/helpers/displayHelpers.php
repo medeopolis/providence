@@ -6548,22 +6548,41 @@ function caGetCK5Toolbar(array $options=null) : ?array {
 	$toolbar = caGetOption('type', $options, 'wysiwyg_editor_toolbar');
 	if(!is_array($toolbar)) { return null; }
 
-	$groups = [];
-	foreach($toolbar as $group_name => $list) {
-		$group = [];
-		foreach($list as $item) {
-			$item_case = strtolower($item);
-			if(isset($map[$item_case])) {
-				if(isset($map[$item_case]['value'])) {
-					$group[] = [$map[$item_case]['code'] => $map[$item_case]['value']];
-				} else {
-					$group[] = $map[$item_case]['code'];
+	$toolbar_items = [];
+	foreach($toolbar as $list) {
+		foreach($list as $key => $item) {
+			if(is_array($item)){
+				# add item as toolbar group
+				$group = [];
+				# if no explict label, use the group key
+				$label = $item['label'] ?: $key;
+				# if no explict icon, the don't show the icon, only the label
+				$icon = $item['icon'] ?: false;
+				$items = $items['items'] ?: null;
+				if($items){
+					#only process and add group if there are items
+					$group['label'] = $label;
+					$group['icon'] = $icon;
+					$group['items'] = [];
+					foreach($items as $group_item){
+						$group_item = strtolower($group_item);
+						if(isset($map[$group_item])){
+							$group['items'][] = $map[$group_item]['code'];
+						}
+					}
+					$toolbar_items[] = $group;
 				}
 			}
+			else{
+				# add item directly to toolbar
+				$item_case = strtolower($item);
+				if(isset($map[$item_case])) {
+					$toolbar_items[] = $map[$item_case]['code'];
+				}
+			}	
 		}
-		$groups = array_merge($groups, $group);
 	}
-	return $groups;
+	return $toolbar_items;
 }
 # ------------------------------------------------------------------
 /**
