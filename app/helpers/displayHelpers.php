@@ -6559,7 +6559,7 @@ function caGetCK5Toolbar(array $options=null) : ?array {
 				$label = $item['label'] ?: $key;
 				# if no explict icon, the don't show the icon, only the label
 				$icon = $item['icon'] ?: false;
-				$items = $items['items'] ?: null;
+				$items = $item['items'] ?: null;
 				if($items){
 					#only process and add group if there are items
 					$group['label'] = $label;
